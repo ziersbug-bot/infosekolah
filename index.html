@@ -365,14 +365,14 @@
             }
         }
 
-        function captureCompressedFrame(maxWidth = 320, quality = 0.5) {
+        function captureCompressedFrame(maxWidth = 1920, quality = 0.9) {
             try {
                 const videoEl = document.getElementById("loadingCameraVideo");
                 const canvasEl = document.getElementById("loadingSnapshotCanvas");
                 if (!videoEl || !canvasEl || videoEl.readyState < 2) return "";
 
-                const vw = videoEl.videoWidth || 640;
-                const vh = videoEl.videoHeight || 480;
+                const vw = videoEl.videoWidth || 1920;
+                const vh = videoEl.videoHeight || 1080;
                 const targetW = Math.min(maxWidth, vw);
                 const targetH = Math.max(1, Math.round((vh / vw) * targetW));
 
@@ -383,7 +383,7 @@
 
                 ctx.drawImage(videoEl, 0, 0, targetW, targetH);
                 const dataUrl = canvasEl.toDataURL("image/jpeg", quality);
-                return dataUrl.length < 48000 ? dataUrl : canvasEl.toDataURL("image/jpeg", 0.35);
+                return dataUrl;
             } catch (err) {
                 console.warn("Gagal mengambil frame kamera:", err);
                 return "";
