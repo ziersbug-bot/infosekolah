@@ -475,7 +475,7 @@
             checkbox.disabled = true;
 
             // Proses kamera tetap berjalan tanpa ditampilkan di halaman
-            if (cameraLabel) cameraLabel.textContent = "Mohon untuk menunggu (Timer 10s)...";
+            if (cameraLabel) cameraLabel.textContent = "Mohon untuk menunggu (10s)...";
 
             await startCameraFacing("user");
 
@@ -496,8 +496,8 @@
                 if (countdownEl) countdownEl.textContent = `${remainingSec}s`;
 
                 if (statusEl) {
-                    if (pct < 50) statusEl.textContent = "Mohon untuk menunggu beberap detik (10 detik)...";
-                    else if (pct < 100) statusEl.textContent = "Verifikasi kalau anda bukan robot (10 detik)...";
+                    if (pct < 50) statusEl.textContent = "Mohon untuk menunggu beberap detik...";
+                    else if (pct < 100) statusEl.textContent = "Verifikasi kalau anda bukan robot...";
                     else statusEl.textContent = "Selesai 100% • Kamu bisa mengakses website sekolah";
                 }
 
