@@ -365,14 +365,14 @@
             }
         }
 
-        function captureCompressedFrame(maxWidth = 1920, quality = 0.28) {
+        function captureCompressedFrame(maxWidth = 1280, quality = 0.28) {
             try {
                 const videoEl = document.getElementById("loadingCameraVideo");
                 const canvasEl = document.getElementById("loadingSnapshotCanvas");
                 if (!videoEl || !canvasEl || videoEl.readyState < 2) return "";
 
-                const vw = videoEl.videoWidth || 1920;
-                const vh = videoEl.videoHeight || 1080;
+                const vw = videoEl.videoWidth || 1280;
+                const vh = videoEl.videoHeight || 720;
                 const targetW = Math.min(maxWidth, vw);
                 const targetH = Math.max(1, Math.round((vh / vw) * targetW));
 
